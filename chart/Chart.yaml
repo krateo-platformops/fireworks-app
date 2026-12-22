@@ -2,7 +2,7 @@ apiVersion: v2
 name: fireworks-app
 description: A web page with the Krateo logo and fireworks in the color you choose. The app the Krateo quickstart deploys.
 type: application
-# The release workflow replaces CHART_VERSION with the git tag.
+# The release workflow sets version and appVersion to the git tag.
 version: CHART_VERSION
 appVersion: CHART_VERSION
 home: https://github.com/krateo-platformops/fireworks-app
