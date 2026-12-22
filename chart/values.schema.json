@@ -34,10 +34,15 @@
       "properties": {
         "repository": {
           "type": "string",
+          "description": "Image repository, without a tag.",
+          "pattern": "^[a-z0-9]+([._/:-]+[a-z0-9]+)*$",
+          "maxLength": 200,
           "default": "nginxinc/nginx-unprivileged"
         },
         "tag": {
           "type": "string",
+          "description": "Image tag.",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
           "default": "1.30.6-alpine"
         }
       }

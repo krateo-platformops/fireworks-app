@@ -21,3 +21,8 @@ jobs:
           helm template ci chart > /dev/null
           helm template ci chart --set service.type=ClusterIP > /dev/null
           if helm template ci chart --set color=5 > /dev/null 2>&1; then echo "schema accepted a number as color"; exit 1; fi
+          # The image ends up in a manifest: only the characters of an image reference may get through.
+          for value in 'image.repository=a b' 'image.repository=a"b' 'image.tag=1"' $'image.tag=1\nx' 'image.repository=' 'image.tag='; do
+            if helm template ci chart --set-string "$value" > /dev/null 2>&1; then echo "schema accepted $value"; exit 1; fi
+          done
+          helm template ci chart --set image.repository=registry.example:5000/team/web --set image.tag=1.2.3-alpine > /dev/null
