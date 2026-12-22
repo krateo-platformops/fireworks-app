@@ -1,0 +1,11 @@
+# Registers the chart with Krateo. The release workflow replaces CHART_VERSION with the tag
+# and ships this file inside the chart package.
+apiVersion: core.krateo.io/v1alpha1
+kind: CompositionDefinition
+metadata:
+  name: fireworks-app
+  namespace: fireworks
+spec:
+  chart:
+    url: oci://ghcr.io/krateo-platformops/charts/fireworks-app
+    version: CHART_VERSION

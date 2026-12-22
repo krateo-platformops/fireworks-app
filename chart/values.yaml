@@ -1,0 +1,12 @@
+# Color of the fireworks: any CSS color, such as "gold", "#00c2ff" or "rgb(255 80 120)",
+# or "rainbow" for a different color in every burst.
+color: rainbow
+
+service:
+  # NodePort exposes the page on every node at nodePort. ClusterIP keeps it inside the cluster.
+  type: NodePort
+  nodePort: 31080
+
+image:
+  repository: nginxinc/nginx-unprivileged
+  tag: 1.30.6-alpine
