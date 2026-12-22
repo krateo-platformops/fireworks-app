@@ -1,8 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "type": "object",
+  "required": [
+    "color"
+  ],
   "properties": {
     "color": {
+      "title": "Color",
       "type": "string",
       "description": "Color of the fireworks: any CSS color, such as gold, #00c2ff or rgb(255 80 120), or rainbow for a different color in every burst.",
       "default": "rainbow",
@@ -10,16 +14,22 @@
       "maxLength": 64
     },
     "service": {
+      "title": "Service",
       "type": "object",
       "description": "How the page is reached.",
       "properties": {
         "type": {
+          "title": "Service type",
           "type": "string",
           "description": "NodePort exposes the page on every node at nodePort. ClusterIP keeps it inside the cluster.",
-          "enum": ["NodePort", "ClusterIP"],
+          "enum": [
+            "NodePort",
+            "ClusterIP"
+          ],
           "default": "NodePort"
         },
         "nodePort": {
+          "title": "Node port",
           "type": "integer",
           "description": "Port on every node when type is NodePort. It must be free and inside the cluster's node port range.",
           "minimum": 1,
@@ -29,14 +39,17 @@
       }
     },
     "image": {
+      "title": "Image",
       "type": "object",
       "description": "The web server image that serves the page.",
       "properties": {
         "repository": {
+          "title": "Repository",
           "type": "string",
           "default": "nginxinc/nginx-unprivileged"
         },
         "tag": {
+          "title": "Tag",
           "type": "string",
           "default": "1.30.6-alpine"
         }
