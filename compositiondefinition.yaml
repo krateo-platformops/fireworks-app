@@ -1,4 +1,4 @@
-# Registers the chart with Krateo. The release workflow replaces CHART_VERSION with the tag
+# Registers the chart with Krateo. The release workflow sets the version to the tag
 # and ships this file inside the chart package.
 apiVersion: core.krateo.io/v1alpha1
 kind: CompositionDefinition
