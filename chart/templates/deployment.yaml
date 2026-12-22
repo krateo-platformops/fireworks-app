@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}
+  name: {{ include "fireworks-app.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "fireworks-app.labels" . | nindent 4 }}
@@ -59,7 +59,7 @@ spec:
       volumes:
         - name: site
           configMap:
-            name: {{ .Release.Name }}
+            name: {{ include "fireworks-app.fullname" . }}
         - name: tmp
           emptyDir: {}
         - name: cache

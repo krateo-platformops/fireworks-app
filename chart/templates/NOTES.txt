@@ -1,6 +1,6 @@
-The fireworks are served by the {{ .Release.Name }} Service in {{ .Release.Namespace }}.
+The fireworks are served by the {{ include "fireworks-app.fullname" . }} Service in {{ .Release.Namespace }}.
 {{- if eq .Values.service.type "NodePort" }}
 Open http://<node address>:{{ .Values.service.nodePort }}. On kind, map that port to the host and open http://localhost:{{ .Values.service.nodePort }}.
 {{- else }}
-kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }} 8080:80, then open http://localhost:8080.
+kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "fireworks-app.fullname" . }} 8080:80, then open http://localhost:8080.
 {{- end }}

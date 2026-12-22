@@ -8,7 +8,7 @@ The chart serves one static page with an unprivileged nginx. The page, the logo 
 
 | Value | Default | What it does |
 |---|---|---|
-| `color` | `rainbow` | Color of the fireworks: any CSS color, such as `gold`, `#00c2ff` or `rgb(255 80 120)`, or `rainbow` for a different color in every burst |
+| `color` | `rainbow` | Required. Color of the fireworks: any CSS color, such as `gold`, `#00c2ff` or `rgb(255 80 120)`, or `rainbow` for a different color in every burst |
 | `service.type` | `NodePort` | `NodePort` exposes the page on every node at `service.nodePort`. `ClusterIP` keeps it inside the cluster |
 | `service.nodePort` | `31080` | The node port when `service.type` is `NodePort` |
 | `image.repository` | `nginxinc/nginx-unprivileged` | The web server image |
@@ -27,13 +27,13 @@ metadata:
 spec:
   chart:
     url: oci://ghcr.io/krateo-platformops/charts/fireworks-app
-    version: "1.0.0"
+    version: "1.1.0"
 ```
 
-When it reports `Ready`, Krateo serves the `FireworksApp` kind at `composition.krateo.io/v1-0-0`. Each FireworksApp installs the chart, with its `spec` as values:
+When it reports `Ready`, Krateo serves the `FireworksApp` kind at `composition.krateo.io/v1-1-0`. Each FireworksApp installs the chart, with its `spec` as values, and names its objects after the FireworksApp:
 
 ```yaml
-apiVersion: composition.krateo.io/v1-0-0
+apiVersion: composition.krateo.io/v1-1-0
 kind: FireworksApp
 metadata:
   name: my-fireworks
@@ -46,7 +46,7 @@ spec:
 
 ```sh
 helm install my-fireworks oci://ghcr.io/krateo-platformops/charts/fireworks-app \
-  --version 1.0.0 --namespace fireworks --create-namespace --set color=gold
+  --version 1.1.0 --namespace fireworks --create-namespace --set color=gold
 ```
 
 ## Release
